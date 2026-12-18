@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A simple responsive income and expense tracker.">
+  <title>Income & Expense Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="Money Map home">
+        <span class="brand-mark" aria-hidden="true">₹</span>
+        <span>Money Map</span>
+      </a>
+      <div class="header-actions">
+        <button class="icon-button" id="theme-toggle" type="button" aria-label="Switch to dark mode" title="Toggle dark mode">◐</button>
+        <button class="button button-outline" id="export-button" type="button">Export CSV</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container page-content">
+    <section class="hero" aria-labelledby="page-title">
+      <div>
+        <p class="eyebrow">Personal finance, made simple</p>
+        <h1 id="page-title">Know where your money goes.</h1>
+        <p class="hero-copy">Record your income and expenses to keep a clear view of your everyday balance.</p>
+      </div>
+      <div class="hero-decoration" aria-hidden="true"><span>+</span><span>₹</span><span>−</span></div>
+    </section>
+
+    <section class="summary-grid" aria-label="Financial summary">
+      <article class="summary-card income-card">
+        <div class="card-label"><span class="status-dot income-dot"></span>Total income</div>
+        <p class="summary-value" id="total-income">₹0.00</p>
+      </article>
+      <article class="summary-card expense-card">
+        <div class="card-label"><span class="status-dot expense-dot"></span>Total expenses</div>
+        <p class="summary-value" id="total-expenses">₹0.00</p>
+      </article>
+      <article class="summary-card balance-card">
+        <div class="card-label"><span class="status-dot balance-dot"></span>Current balance</div>
+        <p class="summary-value" id="balance">₹0.00</p>
+      </article>
+    </section>
+
+    <div class="dashboard-grid">
+      <section class="panel form-panel" aria-labelledby="add-transaction-title">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">Keep it up to date</p>
+            <h2 id="add-transaction-title">Add a transaction</h2>
+          </div>
+          <span class="heading-icon" aria-hidden="true">+</span>
+        </div>
+        <form id="transaction-form" novalidate>
+          <div class="form-group">
+            <label for="description">Description</label>
+            <input id="description" name="description" type="text" placeholder="e.g. Monthly salary" maxlength="80" required>
+            <small class="error-message" id="description-error"></small>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="amount">Amount</label>
+              <div class="input-with-prefix"><span aria-hidden="true">₹</span><input id="amount" name="amount" type="number" min="0.01" step="0.01" placeholder="0.00" required></div>
+              <small class="error-message" id="amount-error"></small>
+            </div>
+            <div class="form-group">
+              <label for="type">Type</label>
+              <select id="type" name="type" required>
+                <option value="income">Income</option>
+                <option value="expense">Expense</option>
+              </select>
+              <small class="error-message" id="type-error"></small>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="category">Category</label>
+              <select id="category" name="category" required>
+                <option value="Salary">Salary</option>
+                <option value="Food">Food</option>
+                <option value="Transport">Transport</option>
+                <option value="Shopping">Shopping</option>
+                <option value="Bills">Bills</option>
+                <option value="Health">Health</option>
+                <option value="Education">Education</option>
+                <option value="Other">Other</option>
+              </select>
+              <small class="error-message" id="category-error"></small>
+            </div>
+            <div class="form-group">
+              <label for="date">Date</label>
+              <input id="date" name="date" type="date" required>
+              <small class="error-message" id="date-error"></small>
+            </div>
+          </div>
+          <button class="button button-primary button-full" type="submit">Add transaction <span aria-hidden="true">→</span></button>
+          <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+
+      <section class="panel transactions-panel" aria-labelledby="transactions-title">
+        <div class="panel-heading transactions-heading">
+          <div>
+            <p class="eyebrow">Your money trail</p>
+            <h2 id="transactions-title">Transactions <span class="count-badge" id="transaction-count">0</span></h2>
+          </div>
+          <label class="filter-control" for="filter-type">Filter
+            <select id="filter-type" aria-label="Filter transactions">
+              <option value="all">All</option>
+              <option value="income">Income</option>
+              <option value="expense">Expenses</option>
+            </select>
+          </label>
+        </div>
+        <div class="transaction-list" id="transaction-list" aria-live="polite"></div>
+        <div class="empty-state" id="empty-state">
+          <div class="empty-icon" aria-hidden="true">◎</div>
+          <h3>No transactions yet</h3>
+          <p>Add your first income or expense to start tracking.</p>
+        </div>
+      </section>
+    </div>
+
+    <section class="panel insights-panel" aria-labelledby="insights-title">
+      <div class="panel-heading">
+        <div>
+          <p class="eyebrow">A quick breakdown</p>
+          <h2 id="insights-title">Spending by category</h2>
+        </div>
+      </div>
+      <div class="category-chart" id="category-chart"></div>
+      <p class="chart-empty" id="chart-empty">Expense categories will appear here as you add transactions.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer"><div class="container"><p>Money Map · Your simple income & expense tracker</p><p>Data stays in your browser using localStorage.</p></div></footer>
+  <script src="script.js"></script>
+</body>
+</html>
